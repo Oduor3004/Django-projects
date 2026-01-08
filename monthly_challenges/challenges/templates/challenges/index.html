@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% load static %}
+{% block page_title %}{{month}} challenge{% endblock page_title %}
+{% block css_style %}
+<link rel="stylesheet" href={% static "challenges/challenges.css" %}/>
+<link rel="stylesheet" href={% static "challenges/includes/header.css" %}/>
+{% endblock %}
+{% block content %}
+{% include "challenges/includes/header.html" %}
+    
+    <ul>
+    {%for month in monthly_challenge%}
+    <li><a href="{% url "month_challenge" month %}">{{month|title}}</a></li>
+    {% endfor %}
+    </ul>
+ {% endblock content %}
